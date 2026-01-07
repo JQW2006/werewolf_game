@@ -1,0 +1,117 @@
+# 狼人杀角色配置
+
+roles:
+  werewolf:
+    name: "狼人"
+    name_en: "Werewolf"
+    faction: "werewolf"
+    count: 3
+    description: "每晚与同伴商议后选择杀害一名玩家"
+    abilities:
+      - name: "狼人杀人"
+        phase: "night"
+        description: "与狼队友一起选择杀害一名玩家"
+        cooldown: 0
+        uses: -1  # 无限次
+    win_condition: "杀死所有神职和村民"
+    priority: 1  # 夜晚行动优先级
+
+  seer:
+    name: "预言家"
+    name_en: "Seer"
+    faction: "villager"
+    count: 1
+    description: "每晚可以查验一名玩家的真实身份"
+    abilities:
+      - name: "查验身份"
+        phase: "night"
+        description: "查看一名玩家是狼人还是好人"
+        cooldown: 0
+        uses: -1
+    win_condition: "与村民阵营一起消灭所有狼人"
+    priority: 2
+
+  witch:
+    name: "女巫"
+    name_en: "Witch"
+    faction: "villager"
+    count: 1
+    description: "拥有一瓶解药和一瓶毒药"
+    abilities:
+      - name: "解药"
+        phase: "night"
+        description: "救活今晚被狼人杀害的玩家"
+        cooldown: 0
+        uses: 1
+      - name: "毒药"
+        phase: "night"
+        description: "毒死一名玩家"
+        cooldown: 0
+        uses: 1
+    win_condition: "与村民阵营一起消灭所有狼人"
+    priority: 3
+
+  guard:
+    name: "守卫"
+    name_en: "Guard"
+    faction: "villager"
+    count: 1
+    description: "每晚可以守护一名玩家免受狼人攻击"
+    abilities:
+      - name: "守护"
+        phase: "night"
+        description: "保护一名玩家今晚不被狼人杀死"
+        cooldown: 0
+        uses: -1
+    restrictions:
+      - "不能连续两晚守护同一名玩家"
+    win_condition: "与村民阵营一起消灭所有狼人"
+    priority: 4
+
+  hunter:
+    name: "猎人"
+    name_en: "Hunter"
+    faction: "villager"
+    count: 1
+    description: "死亡时可以开枪带走一名玩家"
+    abilities:
+      - name: "猎枪"
+        phase: "death"
+        description: "死亡时可以选择带走一名玩家"
+        cooldown: 0
+        uses: 1
+    restrictions:
+      - "被女巫毒死时不能开枪"
+    win_condition: "与村民阵营一起消灭所有狼人"
+    priority: 0  # 死亡时触发
+
+  villager:
+    name: "村民"
+    name_en: "Villager"
+    faction: "villager"
+    count: 4
+    description: "普通村民，没有特殊技能，依靠分析和投票消灭狼人"
+    abilities: []
+    win_condition: "与村民阵营一起消灭所有狼人"
+    priority: 0
+
+# 阵营配置
+factions:
+  werewolf:
+    name: "狼人阵营"
+    description: "在夜晚杀害村民，白天隐藏身份"
+    win_condition: "狼人数量 >= 好人数量"
+    color: "red"
+
+  villager:
+    name: "好人阵营"
+    description: "找出并投票处死所有狼人"
+    win_condition: "所有狼人被处死"
+    color: "green"
+
+# 夜晚行动顺序
+night_order:
+  - "guard"      # 守卫守人
+  - "werewolf"   # 狼人杀人
+  - "witch"      # 女巫用药
+  - "seer"       # 预言家查验

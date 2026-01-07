@@ -1,0 +1,12 @@
+llm:
+  base_url: "https://api.openai.com/v1"
+  api_key: ""
+  model: "gemini-3-flash"
+  max_tokens: 2048
+  temperature: 0.7
+  timeout: 60
+  max_retries: 3
+  use_completion_tokens: true
+  model_distribution:
+    gemini-3-flash: 5
+    gemini-3-pro-low: 5

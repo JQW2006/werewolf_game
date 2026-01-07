@@ -1,0 +1,22 @@
+# 狼人杀游戏依赖
+
+# LLM API客户端
+openai>=1.0.0
+
+# 终端UI美化
+rich>=13.0.0
+
+# 终端输入处理
+prompt-toolkit>=3.0.0
+
+# YAML配置解析
+pyyaml>=6.0.0
+
+# 异步文件操作
+aiofiles>=23.0.0
+
+# 日志系统
+loguru>=0.7.0
+
+# 数据验证
+pydantic>=2.0.0
