@@ -1,27 +1,24 @@
-# 血月狼人杀（终端版）
+# 血月狼人杀 · Blood Moon Werewolf
 
-这是一个 11 人（10 个 AI + 1 个真人）的终端狼人杀项目。AI 通过 OpenAI 兼容接口模型生成决策与发言，具备完整的昼夜流程、复盘与记忆系统。
+**一张桌子，十名 AI，唯一的真人是你。** 每个 AI 都会记住之前的发言。到了投票时，谁还坚持第一轮的判断？谁在跟着别人改口？
 
-## 特色功能
-- 完整标准流程：夜晚行动、白天讨论、投票、遗言、复盘
-- AI 记忆与复盘：记录关键发言与事件
-- 并行 AI 决策：提高响应效率
-- 终端 UI：基于 Rich 组件
+[环境准备](#环境准备)　·　[模型配置](#llm-配置)　·　[多模型同局](#多模型分配示例)　·　[查看游戏引擎](core/game_engine.py)
 
-## 目录结构
-```
-./
-├── main.py           # 入口
-├── config/           # 配置（LLM/游戏/AI/UI）
-├── core/             # 引擎、阶段管理、状态机
-├── ai/               # AI 控制、Prompt、记忆系统
-├── human/            # 真人玩家交互
-├── ui/               # 终端 UI 组件
-├── models/           # 玩家与角色模型
-├── replay/           # 复盘回放
-├── save/             # 存档
-└── data/             # saves/replays 数据目录
-```
+## 玩一局，再换个视角看一遍
+
+1. **上桌**　完成配置后运行 `python main.py`，选择 `Start New Game`。你和 10 名 AI 一起经历夜间行动、白天讨论、警长竞选和投票。
+2. **复盘**　从 `Replay History` 打开已结束的对局。用 `View Round Summary` 回顾某一轮，或用 `View Player Timeline` 追踪同一名玩家前后的说法。
+3. **换一组对手**　用兼容 OpenAI 的接口分配不同模型。例如让两个模型各控制 5 名玩家，观察它们如何利用同一轮公开信息。
+
+## 读代码
+
+| 想了解的问题 | 入口 |
+| --- | --- |
+| AI 如何记住发言、形成对其他玩家的印象？ | [记忆系统](ai/memory/memory_system.py) · [玩家画像](ai/memory/player_profile.py) |
+| 谁在什么时候行动？ | [状态机](core/state_machine.py) · [阶段管理](core/phase_manager.py) |
+| 如何回看关键回合？ | [回放引擎](replay/replay_engine.py) · [复盘分析](replay/analyzer.py) |
+
+游戏使用 Python 和 Rich 构建终端界面，支持并行 AI 决策。想体验合作推理，也可以试试网页版的[海龟汤](https://github.com/JQW2006/turtle-soup)。
 
 ## 环境准备
 建议使用 Conda：
@@ -87,6 +84,21 @@ python main.py
 
 ### 3. 模型必须是 OpenAI 原生吗？
 不需要，只要兼容 OpenAI Chat Completions 接口即可。
+
+## 目录结构
+```
+./
+├── main.py           # 入口
+├── config/           # 配置（LLM/游戏/AI/UI）
+├── core/             # 引擎、阶段管理、状态机
+├── ai/               # AI 控制、Prompt、记忆系统
+├── human/            # 真人玩家交互
+├── ui/               # 终端 UI 组件
+├── models/           # 玩家与角色模型
+├── replay/           # 复盘回放
+├── save/             # 存档
+└── data/             # saves/replays 数据目录
+```
 
 ## 说明与约定
 - 本仓库仅包含终端版；Web 端不在当前项目范围内。
